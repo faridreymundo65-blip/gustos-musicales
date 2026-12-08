@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alba — Cosmética natural y cuidado de la piel</title>
+  <meta name="description" content="Alba: demo de tienda de belleza con skincare, maquillaje y fragancias. Fórmulas limpias, veganas y cruelty-free." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="announce">Envío gratis desde S/ 150 &nbsp;·&nbsp; Muestras de regalo en todos los pedidos</div>
+
+  <header class="header">
+    <nav class="navbar" aria-label="Principal">
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="#inicio" class="logo">Alba<span>.</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#tienda">Tienda</a></li>
+        <li><a href="#categorias">Categorías</a></li>
+        <li><a href="#rutina">Tu rutina</a></li>
+        <li><a href="#resenas">Reseñas</a></li>
+      </ul>
+      <button class="cart-btn" id="cartBtn" aria-label="Abrir carrito">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 8h12l1.2 12H4.8L6 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="inicio" class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Nuevos lanzamientos</p>
+        <h1>Belleza que se siente tan bien <em>como se ve.</em></h1>
+        <p class="hero-sub">
+          Skincare, maquillaje y fragancias con fórmulas limpias, veganas y probadas
+          dermatológicamente. Pensadas para tu piel, sin parabenos y sin crueldad animal.
+        </p>
+        <div class="hero-actions">
+          <a href="#tienda" class="btn btn-primary">Comprar ahora</a>
+          <a href="#rutina" class="btn btn-ghost">Armar mi rutina</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>4.9</strong><span>valoración media</span></li>
+          <li><strong>12</strong><span>productos estrella</span></li>
+          <li><strong>48 h</strong><span>envío a todo Lima</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="arch"></div>
+        <div class="hero-item hi-perfume" data-art="perfume" data-color="#f3dcae"></div>
+        <div class="hero-item hi-serum" data-art="dropper" data-color="#f0b45c"></div>
+        <div class="hero-item hi-lipstick" data-art="lipstick" data-color="#b3223a"></div>
+        <div class="hero-item hi-jar" data-art="jar" data-color="#fff3ea"></div>
+        <div class="hero-chip">
+          <span class="chip-star">★</span>
+          <div><strong>Nuevo</strong><small>Protector solar FPS 50</small></div>
+        </div>
+      </div>
+    </section>
+
+    <ul class="trust" aria-label="Nuestros compromisos">
+      <li>Vegano</li>
+      <li>Cruelty free</li>
+      <li>Sin parabenos</li>
+      <li>Dermatológicamente testeado</li>
+    </ul>
+
+    <!-- Categorías -->
+    <section id="categorias" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Explora por categoría</span>
+          <h2>Todo lo que tu ritual necesita</h2>
+        </div>
+        <div class="cat-grid">
+          <button class="cat-card reveal" data-cat="skincare" style="--tint:#f9dccf">
+            <div class="cat-art" data-art="jar" data-color="#fff3ea"></div>
+            <div class="cat-label"><h3>Cuidado de la piel</h3><span class="cat-count"></span></div>
+            <span class="cat-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="cat-card reveal" data-cat="makeup" style="--tint:#f6d3d6">
+            <div class="cat-art" data-art="lipstick" data-color="#c4546a"></div>
+            <div class="cat-label"><h3>Maquillaje</h3><span class="cat-count"></span></div>
+            <span class="cat-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="cat-card reveal" data-cat="fragrance" style="--tint:#f1e2c6">
+            <div class="cat-art" data-art="perfume" data-color="#f3dcae"></div>
+            <div class="cat-label"><h3>Fragancias</h3><span class="cat-count"></span></div>
+            <span class="cat-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tienda -->
+    <section id="tienda" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">La tienda</span>
+          <h2>Favoritos de la temporada</h2>
+        </div>
+
+        <div class="shop-controls">
+          <div class="chips" id="filterChips" role="group" aria-label="Filtrar por categoría">
+            <button class="chip active" data-cat="all" aria-pressed="true">Todos</button>
+            <button class="chip" data-cat="skincare" aria-pressed="false">Cuidado de la piel</button>
+            <button class="chip" data-cat="makeup" aria-pressed="false">Maquillaje</button>
+            <button class="chip" data-cat="fragrance" aria-pressed="false">Fragancias</button>
+          </div>
+          <div class="shop-tools">
+            <label class="search">
+              <span class="sr-only">Buscar productos</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+              <input type="search" id="searchInput" placeholder="Buscar productos" autocomplete="off" />
+            </label>
+            <label class="sort">
+              <span class="sr-only">Ordenar por</span>
+              <select id="sortSelect">
+                <option value="featured">Destacados</option>
+                <option value="price-asc">Precio: menor a mayor</option>
+                <option value="price-desc">Precio: mayor a menor</option>
+                <option value="rating">Mejor valorados</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p class="result-count" id="resultCount" aria-live="polite"></p>
+        <div class="product-grid" id="productGrid"></div>
+        <div class="empty" id="shopEmpty" hidden>
+          <p>No encontramos productos con esa búsqueda.</p>
+          <button class="btn btn-ghost" id="clearFilters">Ver todos los productos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rutina -->
+    <section id="rutina" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Tu rutina ideal</span>
+          <h2>Tres pasos, según tu tipo de piel</h2>
+        </div>
+        <div class="chips routine-tabs" id="routineTabs" role="group" aria-label="Tipo de piel"></div>
+        <div class="routine" id="routinePanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Valores -->
+    <section class="values">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow eyebrow-light">Fórmulas honestas</span>
+          <h2>Lo que va en el frasco, y lo que no</h2>
+        </div>
+        <ul class="values-grid">
+          <li class="reveal"><strong>0</strong><span>parabenos, sulfatos ni siliconas</span></li>
+          <li class="reveal"><strong>100%</strong><span>vegano y cruelty free</span></li>
+          <li class="reveal"><strong>92%</strong><span>ingredientes de origen natural</span></li>
+          <li class="reveal"><strong>−40%</strong><span>plástico gracias a envases recargables</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Reseñas -->
+    <section id="resenas" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Reseñas</span>
+          <h2>Lo que dice nuestra comunidad</h2>
+        </div>
+        <div class="testimonial-grid">
+          <blockquote class="testimonial reveal">
+            <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <p>“El sérum de vitamina C me cambió la piel en un mes. Se absorbe rápido y no deja la cara pegajosa, justo lo que buscaba.”</p>
+            <cite>Valeria R. — Lima</cite>
+          </blockquote>
+          <blockquote class="testimonial reveal">
+            <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <p>“El labial mate dura todo el día y no reseca. Pedí el tono ciruela y llegó en dos días, bien empacado.”</p>
+            <cite>Camila T. — Arequipa</cite>
+          </blockquote>
+          <blockquote class="testimonial reveal">
+            <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <p>“Armé la rutina para piel mixta y fue lo más fácil del mundo. El protector solar es ligerísimo, ideal para el verano.”</p>
+            <cite>Daniela M. — Trujillo</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-wrap">
+      <div class="newsletter reveal">
+        <div>
+          <span class="eyebrow">Club Alba</span>
+          <h2>10% en tu primera compra</h2>
+          <p>Suscríbete y recibe lanzamientos, tips de skincare y ofertas antes que nadie.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <label class="sr-only" for="newsletterEmail">Correo electrónico</label>
+          <input type="email" id="newsletterEmail" placeholder="tucorreo@ejemplo.com" autocomplete="email" required />
+          <button type="submit" class="btn btn-primary">Quiero mi 10%</button>
+          <p class="form-msg" id="newsletterMsg" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo">Alba<span>.</span></span>
+        <p>Cosmética limpia para el cuidado de la piel, el maquillaje y las fragancias de todos los días.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Tienda</h3>
+        <a href="#tienda">Todos los productos</a>
+        <a href="#categorias">Categorías</a>
+        <a href="#rutina">Tu rutina</a>
+      </div>
+      <div class="footer-col">
+        <h3>Ayuda</h3>
+        <a href="#resenas">Reseñas</a>
+        <a href="#tienda">Envíos y devoluciones</a>
+        <a href="#tienda">Contacto</a>
+      </div>
+    </div>
+    <p class="footer-legal">&copy; <span id="year"></span> Alba. Sitio de demostración: las marcas, productos, precios y reseñas son ficticios.</p>
+  </footer>
+
+  <!-- Carrito -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 id="cartTitle">Tu carrito</h2>
+      <button class="icon-btn" id="cartClose" aria-label="Cerrar carrito">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="ship">
+      <p id="shipMsg"></p>
+      <div class="ship-bar"><span id="shipBar"></span></div>
+    </div>
+
+    <ul class="cart-list" id="cartList"></ul>
+    <div class="cart-empty" id="cartEmpty">
+      <p>Tu carrito está vacío.</p>
+      <button class="btn btn-ghost" id="keepShopping">Seguir comprando</button>
+    </div>
+
+    <div class="drawer-foot" id="drawerFoot">
+      <form class="coupon" id="couponForm" novalidate>
+        <label class="sr-only" for="couponInput">Código de descuento</label>
+        <input type="text" id="couponInput" placeholder="Código de descuento" autocomplete="off" />
+        <button type="submit" class="btn btn-ghost btn-sm">Aplicar</button>
+      </form>
+      <p class="coupon-msg" id="couponMsg" aria-live="polite"></p>
+      <dl class="totals">
+        <div><dt>Subtotal</dt><dd id="tSubtotal">S/ 0.00</dd></div>
+        <div id="tDiscountRow" hidden><dt>Descuento</dt><dd id="tDiscount">S/ 0.00</dd></div>
+        <div><dt>Envío</dt><dd id="tShipping">S/ 0.00</dd></div>
+        <div class="total"><dt>Total</dt><dd id="tTotal">S/ 0.00</dd></div>
+      </dl>
+      <button class="btn btn-primary btn-block" id="checkoutBtn">Finalizar compra</button>
+      <p class="demo-note">Demo: no se procesa ningún pago.</p>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
