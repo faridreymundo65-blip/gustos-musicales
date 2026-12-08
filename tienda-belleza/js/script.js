@@ -1,16 +1,15 @@
 document.documentElement.classList.add('js');
 
+// ---------- Configuración ----------
+// Cambia este número por el WhatsApp de la tienda:
+// código de país + número, sin "+", espacios ni guiones (Perú = 51).
+const WHATSAPP_NUMBER = '51999999999';
+
 // ---------- Utilidades ----------
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-const money = (n) => 'S/ ' + n.toFixed(2);
 const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-
-const FREE_SHIPPING = 150;
-const SHIPPING_FEE = 12;
-const MAX_QTY = 10;
-const COUPONS = { ALBA10: 0.1 };
-const STORE_KEY = 'alba-demo-state';
+const waLink = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
 const hexToRgb = (h) => {
   const n = parseInt(h.slice(1), 16);
@@ -34,12 +33,12 @@ const categories = {
 const products = [
   {
     id: 'serum-vitc', name: 'Sérum Vitamina C 15%', cat: 'skincare', kind: 'Sérum · 30 ml',
-    art: 'dropper', color: '#f0b45c', tint: '#fbe6cd', price: 79, was: 99, rating: 4.9, reviews: 312,
+    art: 'dropper', color: '#f0b45c', tint: '#fbe6cd', badge: 'Más pedido',
     desc: 'Ilumina, unifica el tono y suaviza manchas en 4 semanas.',
   },
   {
     id: 'labial-mate', name: 'Labial Mate Terciopelo', cat: 'makeup', kind: 'Labios · 3.5 g',
-    art: 'lipstick', tint: '#f8dcd9', price: 39, rating: 4.8, reviews: 540,
+    art: 'lipstick', tint: '#f8dcd9',
     desc: 'Color intenso, acabado aterciopelado y confort todo el día.',
     shades: [
       { name: 'Rosa nude', color: '#c98a85' },
@@ -50,33 +49,33 @@ const products = [
   },
   {
     id: 'crema-hialuronica', name: 'Crema Ácido Hialurónico', cat: 'skincare', kind: 'Hidratante · 50 ml',
-    art: 'jar', color: '#fff3ea', tint: '#f7e1dc', price: 69, rating: 4.7, reviews: 189,
+    art: 'jar', color: '#fff3ea', tint: '#f7e1dc',
     desc: 'Hidratación profunda de 48 horas con textura ligera.',
   },
   {
     id: 'perfume-jazmin', name: 'Eau de Parfum Jazmín', cat: 'fragrance', kind: 'Fragancia · 50 ml',
-    art: 'perfume', color: '#f3dcae', tint: '#f5e9d3', price: 189, badge: 'Best seller', rating: 4.9, reviews: 226,
+    art: 'perfume', color: '#f3dcae', tint: '#f5e9d3', badge: 'Más pedido',
     desc: 'Jazmín blanco, bergamota y un fondo cálido de ámbar.',
   },
   {
     id: 'limpiador-gel', name: 'Limpiador en Gel Suave', cat: 'skincare', kind: 'Limpieza · 150 ml',
-    art: 'tube', color: '#cfe6df', tint: '#dcefe8', price: 49, rating: 4.6, reviews: 143,
+    art: 'tube', color: '#cfe6df', tint: '#dcefe8',
     desc: 'Retira impurezas y maquillaje sin resecar la piel.',
   },
   {
     id: 'paleta-atardecer', name: 'Paleta de Sombras Atardecer', cat: 'makeup', kind: 'Ojos · 6 tonos',
     art: 'palette', pans: ['#ecc9a3', '#d6a07e', '#b9695a', '#8c4a4a', '#5b3340', '#f4e1cf'],
-    tint: '#ecdde2', price: 89, badge: 'Best seller', rating: 4.8, reviews: 418,
+    tint: '#ecdde2', badge: 'Más pedido',
     desc: 'Seis tonos cálidos mates y satinados, de día a noche.',
   },
   {
     id: 'protector-solar', name: 'Protector Solar FPS 50', cat: 'skincare', kind: 'Protección · 50 ml',
-    art: 'tube', color: '#f7d58b', tint: '#fdf0cf', price: 59, badge: 'Nuevo', rating: 4.8, reviews: 97,
+    art: 'tube', color: '#f7d58b', tint: '#fdf0cf', badge: 'Nuevo',
     desc: 'Fluido ligero, sin residuo blanco. Apto para uso diario.',
   },
   {
     id: 'rubor-crema', name: 'Rubor en Crema', cat: 'makeup', kind: 'Rostro · 8 g',
-    art: 'compact', tint: '#fbe3dc', price: 45, rating: 4.7, reviews: 261,
+    art: 'compact', tint: '#fbe3dc',
     desc: 'Efecto buena cara natural, fácil de difuminar con los dedos.',
     shades: [
       { name: 'Durazno', color: '#f2a28a' },
@@ -86,22 +85,22 @@ const products = [
   },
   {
     id: 'serum-niacinamida', name: 'Sérum Niacinamida 10%', cat: 'skincare', kind: 'Sérum · 30 ml',
-    art: 'dropper', color: '#c5dcf0', tint: '#e0ebf6', price: 74, rating: 4.7, reviews: 204,
+    art: 'dropper', color: '#c5dcf0', tint: '#e0ebf6',
     desc: 'Minimiza poros, controla el brillo y mejora la textura.',
   },
   {
     id: 'mascara-volumen', name: 'Máscara de Pestañas Volumen', cat: 'makeup', kind: 'Ojos · 10 ml',
-    art: 'mascara', color: '#2e1a22', tint: '#ece3e8', price: 42, rating: 4.6, reviews: 330,
+    art: 'mascara', color: '#2e1a22', tint: '#ece3e8',
     desc: 'Volumen y curvatura sin grumos, resistente al agua.',
   },
   {
     id: 'gel-crema', name: 'Gel-Crema Oil Free', cat: 'skincare', kind: 'Hidratante · 50 ml',
-    art: 'jar', color: '#d9ecf5', tint: '#e1eef3', price: 62, rating: 4.5, reviews: 118,
+    art: 'jar', color: '#d9ecf5', tint: '#e1eef3',
     desc: 'Hidrata sin brillo ni sensación grasa. Ideal para piel mixta.',
   },
   {
     id: 'bruma-vainilla', name: 'Bruma Corporal Vainilla', cat: 'fragrance', kind: 'Bruma · 120 ml',
-    art: 'spray', color: '#f0d3b8', tint: '#f6e4d6', price: 55, was: 69, rating: 4.6, reviews: 152,
+    art: 'spray', color: '#f0d3b8', tint: '#f6e4d6',
     desc: 'Vainilla suave y cremosa para refrescarte en cualquier momento.',
   },
 ];
@@ -270,39 +269,23 @@ function productArt(p, shade = 0) {
   return artSVG(p.art, color);
 }
 
-// ---------- Estado ----------
-const state = { cart: [], wish: [], coupon: null };
-const view = { cat: 'all', q: '', sort: 'featured' };
+// ---------- Enlaces de WhatsApp ----------
+const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>';
+
+function productMessage(p, shade = null) {
+  const tone = p.shades && shade !== null ? ` en tono ${p.shades[shade].name}` : '';
+  return `Hola, me interesa *${p.name}*${tone}. ¿Me pueden dar más información?`;
+}
+
+// Botones fijos (cabecera, hero, contacto, footer, flotante)
+$$('[data-wa]').forEach((a) => {
+  a.href = waLink(a.dataset.msg || 'Hola, quiero información sobre sus productos.');
+});
+
+// ---------- Productos ----------
+const view = { cat: 'all', q: '' };
 const shadeSel = {};
-
-function saveState() {
-  try {
-    localStorage.setItem(STORE_KEY, JSON.stringify(state));
-  } catch (e) { /* almacenamiento no disponible */ }
-}
-
-function loadState() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
-    state.cart = (raw.cart || []).flatMap((l) => {
-      const p = productById(l.id);
-      if (!p || !Number.isInteger(l.qty) || l.qty < 1) return [];
-      const shade = p.shades ? (Number.isInteger(l.shade) && p.shades[l.shade] ? l.shade : 0) : null;
-      return [{ id: l.id, shade, qty: Math.min(l.qty, MAX_QTY) }];
-    });
-    state.wish = (raw.wish || []).filter((id) => productById(id));
-    state.coupon = COUPONS[raw.coupon] ? raw.coupon : null;
-  } catch (e) { /* estado corrupto: se ignora */ }
-}
-
-// ---------- Tienda ----------
 const grid = $('#productGrid');
-
-function badgeFor(p) {
-  if (p.badge) return `<span class="badge">${p.badge}</span>`;
-  if (p.was) return `<span class="badge badge-sale">−${Math.round((1 - p.price / p.was) * 100)}%</span>`;
-  return '';
-}
 
 function swatchesFor(p) {
   if (!p.shades) return '';
@@ -314,38 +297,29 @@ function swatchesFor(p) {
 }
 
 function cardHTML(p, i) {
-  const wished = state.wish.includes(p.id);
+  const sel = shadeSel[p.id] ?? 0;
   return `<article class="product-card" data-id="${p.id}" style="animation-delay:${Math.min(i, 8) * 40}ms">
     <div class="product-visual" style="--tint:${p.tint}">
-      ${badgeFor(p)}
-      <button type="button" class="wish-btn" aria-pressed="${wished}" aria-label="Guardar ${p.name} en favoritos">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-      </button>
-      <div class="product-art">${productArt(p, shadeSel[p.id] ?? 0)}</div>
+      ${p.badge ? `<span class="badge">${p.badge}</span>` : ''}
+      <div class="product-art">${productArt(p, sel)}</div>
     </div>
     <div class="product-info">
       <p class="product-kind">${p.kind}</p>
       <h3 class="product-name">${p.name}</h3>
       <p class="product-desc">${p.desc}</p>
       ${swatchesFor(p)}
-      <p class="rating"><span class="star" aria-hidden="true">★</span>${p.rating.toFixed(1)} <small>(${p.reviews})</small></p>
-      <div class="product-buy">
-        <div class="price"><span class="now">${money(p.price)}</span>${p.was ? `<s class="was">${money(p.was)}</s>` : ''}</div>
-        <button type="button" class="btn-add" aria-label="Agregar ${p.name} al carrito">Agregar</button>
-      </div>
+      <a class="btn-wa" href="${waLink(productMessage(p, p.shades ? sel : null))}" target="_blank" rel="noopener" aria-label="Consultar ${p.name} por WhatsApp">
+        ${WA_ICON}<span>Consultar por WhatsApp</span>
+      </a>
     </div>
   </article>`;
 }
 
 function renderProducts() {
   const q = norm(view.q.trim());
-  let list = products.filter((p) =>
+  const list = products.filter((p) =>
     (view.cat === 'all' || p.cat === view.cat) &&
     (!q || norm(`${p.name} ${p.kind} ${categories[p.cat]} ${p.desc}`).includes(q)));
-
-  if (view.sort === 'price-asc') list = [...list].sort((a, b) => a.price - b.price);
-  if (view.sort === 'price-desc') list = [...list].sort((a, b) => b.price - a.price);
-  if (view.sort === 'rating') list = [...list].sort((a, b) => b.rating - a.rating || b.reviews - a.reviews);
 
   grid.innerHTML = list.map(cardHTML).join('');
   $('#shopEmpty').hidden = list.length > 0;
@@ -372,38 +346,25 @@ $('#searchInput').addEventListener('input', (e) => {
   renderProducts();
 });
 
-$('#sortSelect').addEventListener('change', (e) => {
-  view.sort = e.target.value;
-  renderProducts();
-});
-
 $('#clearFilters').addEventListener('click', () => {
   view.q = '';
   $('#searchInput').value = '';
   setCategory('all');
 });
 
+// Elegir un tono cambia el color del producto y el mensaje de WhatsApp
 grid.addEventListener('click', (e) => {
-  const card = e.target.closest('.product-card');
-  if (!card) return;
+  const swatch = e.target.closest('.swatch');
+  if (!swatch) return;
+  const card = swatch.closest('.product-card');
   const p = productById(card.dataset.id);
+  const idx = Number(swatch.dataset.shade);
 
-  if (e.target.closest('.btn-add')) {
-    addToCart(p.id, p.shades ? shadeSel[p.id] ?? 0 : null);
-  } else if (e.target.closest('.swatch')) {
-    const idx = Number(e.target.closest('.swatch').dataset.shade);
-    shadeSel[p.id] = idx;
-    $('.product-art', card).innerHTML = productArt(p, idx);
-    $$('.swatch', card).forEach((s, i) => s.setAttribute('aria-pressed', i === idx));
-    $('.shade-name', card).textContent = p.shades[idx].name;
-  } else if (e.target.closest('.wish-btn')) {
-    const btn = e.target.closest('.wish-btn');
-    const on = !state.wish.includes(p.id);
-    state.wish = on ? [...state.wish, p.id] : state.wish.filter((id) => id !== p.id);
-    btn.setAttribute('aria-pressed', on);
-    saveState();
-    showToast(on ? 'Guardado en favoritos' : 'Quitado de favoritos');
-  }
+  shadeSel[p.id] = idx;
+  $('.product-art', card).innerHTML = productArt(p, idx);
+  $$('.swatch', card).forEach((s, i) => s.setAttribute('aria-pressed', i === idx));
+  $('.shade-name', card).textContent = p.shades[idx].name;
+  $('.btn-wa', card).href = waLink(productMessage(p, idx));
 });
 
 // ---------- Categorías ----------
@@ -412,7 +373,7 @@ $$('.cat-card').forEach((card) => {
   $('.cat-count', card).textContent = `${n} productos`;
   card.addEventListener('click', () => {
     setCategory(card.dataset.cat);
-    $('#tienda').scrollIntoView({ behavior: 'smooth' });
+    $('#productos').scrollIntoView({ behavior: 'smooth' });
   });
 });
 
@@ -425,10 +386,13 @@ routineTabs.innerHTML = Object.entries(routines)
   .map(([key, r]) => `<button type="button" class="chip" data-skin="${key}" aria-pressed="false">${r.label}</button>`)
   .join('');
 
+function routineMessage(r) {
+  const lista = r.steps.map(([, id], i) => `${i + 1}. ${productById(id).name}`).join('\n');
+  return `Hola, quiero la rutina para ${r.label.toLowerCase()}:\n${lista}\n¿Me pueden asesorar?`;
+}
+
 function renderRoutine() {
   const r = routines[skin];
-  const items = r.steps.map(([step, id]) => ({ step, p: productById(id) }));
-  const total = items.reduce((s, it) => s + it.p.price, 0);
 
   $$('.chip', routineTabs).forEach((c) => {
     const on = c.dataset.skin === skin;
@@ -439,19 +403,23 @@ function renderRoutine() {
   routinePanel.innerHTML = `
     <p class="routine-tip">${r.tip}</p>
     <ol class="routine-steps">
-      ${items.map(({ step, p }, i) => `
-        <li class="routine-step" style="--tint:${p.tint}">
+      ${r.steps.map(([step, id], i) => {
+        const p = productById(id);
+        return `<li class="routine-step" style="--tint:${p.tint}">
           <div class="routine-art">${productArt(p)}</div>
           <div>
             <span class="routine-n">Paso ${i + 1} · ${step}</span>
             <h3>${p.name}</h3>
-            <span class="routine-price">${money(p.price)}</span>
+            <span class="routine-kind">${p.kind}</span>
           </div>
-        </li>`).join('')}
+        </li>`;
+      }).join('')}
     </ol>
-    <div class="routine-total">
-      <p>Rutina completa<strong>${money(total)}</strong></p>
-      <button type="button" class="btn btn-primary" id="addRoutine">Agregar rutina al carrito</button>
+    <div class="routine-cta">
+      <p>¿Te gusta esta rutina? Pídela completa por WhatsApp.</p>
+      <a class="btn btn-primary" href="${waLink(routineMessage(r))}" target="_blank" rel="noopener">
+        ${WA_ICON}Pedir esta rutina
+      </a>
     </div>`;
 }
 
@@ -460,231 +428,6 @@ routineTabs.addEventListener('click', (e) => {
   if (!chip) return;
   skin = chip.dataset.skin;
   renderRoutine();
-});
-
-routinePanel.addEventListener('click', (e) => {
-  if (!e.target.closest('#addRoutine')) return;
-  routines[skin].steps.forEach(([, id]) => addToCart(id, productById(id).shades ? 0 : null, { silent: true }));
-  openCart();
-});
-
-// ---------- Carrito ----------
-const drawer = $('#cartDrawer');
-const overlay = $('#overlay');
-const cartList = $('#cartList');
-const cartBtn = $('#cartBtn');
-let lastFocus = null;
-
-const lineKey = (l) => `${l.id}:${l.shade ?? ''}`;
-
-function addToCart(id, shade, { silent = false } = {}) {
-  const p = productById(id);
-  const line = state.cart.find((l) => l.id === id && l.shade === shade);
-  if (line) line.qty = Math.min(line.qty + 1, MAX_QTY);
-  else state.cart.push({ id, shade, qty: 1 });
-  saveState();
-  renderCart();
-
-  const badge = $('#cartCount');
-  badge.classList.remove('bump');
-  void badge.offsetWidth;
-  badge.classList.add('bump');
-
-  if (!silent) {
-    const tone = shade !== null ? ` (${p.shades[shade].name})` : '';
-    showToast(`${p.name}${tone} agregado`, { action: 'Ver carrito', onAction: openCart });
-  }
-}
-
-function totals() {
-  const subtotal = state.cart.reduce((s, l) => s + productById(l.id).price * l.qty, 0);
-  const rate = state.coupon ? COUPONS[state.coupon] : 0;
-  const discount = Math.round(subtotal * rate * 100) / 100;
-  const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING ? 0 : SHIPPING_FEE;
-  return { subtotal, discount, shipping, total: subtotal - discount + shipping };
-}
-
-function renderCart() {
-  const count = state.cart.reduce((s, l) => s + l.qty, 0);
-  $('#cartCount').textContent = count;
-  cartBtn.setAttribute('aria-label', `Abrir carrito, ${count} producto${count === 1 ? '' : 's'}`);
-  drawer.classList.toggle('is-empty', state.cart.length === 0);
-
-  cartList.innerHTML = state.cart.map((l) => {
-    const p = productById(l.id);
-    const variant = l.shade !== null ? `<p class="cart-variant">Tono: ${p.shades[l.shade].name}</p>` : `<p class="cart-variant">${p.kind}</p>`;
-    return `<li class="cart-item" data-key="${lineKey(l)}" style="--tint:${p.tint}">
-      <div class="cart-thumb">${productArt(p, l.shade ?? 0)}</div>
-      <div>
-        <p class="cart-name">${p.name}</p>
-        ${variant}
-        <div class="qty">
-          <button type="button" data-act="dec" aria-label="Disminuir cantidad de ${p.name}">−</button>
-          <span>${l.qty}</span>
-          <button type="button" data-act="inc" aria-label="Aumentar cantidad de ${p.name}">+</button>
-        </div>
-      </div>
-      <div class="cart-side">
-        <span class="cart-price">${money(p.price * l.qty)}</span>
-        <button type="button" class="link-btn" data-act="remove" aria-label="Quitar ${p.name}">Quitar</button>
-      </div>
-    </li>`;
-  }).join('');
-
-  const t = totals();
-  $('#tSubtotal').textContent = money(t.subtotal);
-  $('#tDiscountRow').hidden = t.discount === 0;
-  $('#tDiscount').textContent = '−' + money(t.discount);
-  $('#tShipping').textContent = t.shipping === 0 ? 'Gratis' : money(t.shipping);
-  $('#tTotal').textContent = money(t.total);
-
-  const remaining = FREE_SHIPPING - t.subtotal;
-  $('#shipMsg').textContent = remaining > 0
-    ? `Te faltan ${money(remaining)} para el envío gratis`
-    : '¡Genial! Tu pedido tiene envío gratis';
-  $('#shipBar').style.width = Math.min(100, (t.subtotal / FREE_SHIPPING) * 100) + '%';
-
-  renderCouponMsg();
-}
-
-function renderCouponMsg(msg, type) {
-  const el = $('#couponMsg');
-  if (msg) {
-    el.className = 'coupon-msg ' + type;
-    el.textContent = msg;
-  } else if (state.coupon) {
-    el.className = 'coupon-msg ok';
-    el.innerHTML = `Cupón ${state.coupon} aplicado (−${COUPONS[state.coupon] * 100}%) · <button type="button" class="link-btn" id="removeCoupon">Quitar</button>`;
-  } else {
-    el.className = 'coupon-msg';
-    el.textContent = '';
-  }
-}
-
-cartList.addEventListener('click', (e) => {
-  const btn = e.target.closest('[data-act]');
-  if (!btn) return;
-  const key = btn.closest('.cart-item').dataset.key;
-  const line = state.cart.find((l) => lineKey(l) === key);
-  if (!line) return;
-
-  if (btn.dataset.act === 'inc') line.qty = Math.min(line.qty + 1, MAX_QTY);
-  if (btn.dataset.act === 'dec') line.qty -= 1;
-  if (btn.dataset.act === 'remove') line.qty = 0;
-  state.cart = state.cart.filter((l) => l.qty > 0);
-  saveState();
-  renderCart();
-});
-
-$('#couponForm').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const input = $('#couponInput');
-  const code = input.value.trim().toUpperCase();
-  if (!code) return renderCouponMsg('Escribe un código de descuento.', 'error');
-  if (!COUPONS[code]) return renderCouponMsg('Ese código no es válido.', 'error');
-  state.coupon = code;
-  input.value = '';
-  saveState();
-  renderCart();
-});
-
-$('#couponMsg').addEventListener('click', (e) => {
-  if (!e.target.closest('#removeCoupon')) return;
-  state.coupon = null;
-  saveState();
-  renderCart();
-});
-
-$('#checkoutBtn').addEventListener('click', () => {
-  closeCart();
-  showToast('Demo: aquí iría el pago. No se realizó ningún cobro.');
-});
-
-$('#keepShopping').addEventListener('click', () => {
-  closeCart();
-  $('#tienda').scrollIntoView({ behavior: 'smooth' });
-});
-
-function openCart() {
-  lastFocus = document.activeElement;
-  drawer.classList.add('open');
-  drawer.setAttribute('aria-hidden', 'false');
-  overlay.classList.add('show');
-  document.body.classList.add('no-scroll');
-  hideToast();
-  $('#cartClose').focus();
-}
-
-function closeCart() {
-  if (!drawer.classList.contains('open')) return;
-  drawer.classList.remove('open');
-  drawer.setAttribute('aria-hidden', 'true');
-  overlay.classList.remove('show');
-  document.body.classList.remove('no-scroll');
-  if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
-}
-
-cartBtn.addEventListener('click', openCart);
-$('#cartClose').addEventListener('click', closeCart);
-overlay.addEventListener('click', closeCart);
-
-// Mantiene el foco dentro del carrito mientras está abierto
-drawer.addEventListener('keydown', (e) => {
-  if (e.key !== 'Tab') return;
-  const items = $$('button, input, [href]', drawer).filter((el) => !el.disabled && el.offsetParent !== null);
-  if (!items.length) return;
-  const first = items[0];
-  const last = items[items.length - 1];
-  if (e.shiftKey && document.activeElement === first) {
-    e.preventDefault();
-    last.focus();
-  } else if (!e.shiftKey && document.activeElement === last) {
-    e.preventDefault();
-    first.focus();
-  }
-});
-
-// ---------- Toast ----------
-const toast = $('#toast');
-let toastTimer;
-
-function showToast(message, { action, onAction } = {}) {
-  toast.innerHTML = '';
-  toast.append(Object.assign(document.createElement('span'), { textContent: message }));
-  if (action) {
-    const btn = Object.assign(document.createElement('button'), { type: 'button', textContent: action });
-    btn.addEventListener('click', () => {
-      hideToast();
-      onAction();
-    });
-    toast.append(btn);
-  }
-  toast.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(hideToast, 3800);
-}
-
-function hideToast() {
-  toast.classList.remove('show');
-}
-
-// ---------- Newsletter ----------
-$('#newsletterForm').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const input = $('#newsletterEmail');
-  const msg = $('#newsletterMsg');
-  if (!input.checkValidity() || !input.value.trim()) {
-    msg.className = 'form-msg error';
-    msg.textContent = 'Ingresa un correo electrónico válido.';
-    input.focus();
-    return;
-  }
-  state.coupon = 'ALBA10';
-  saveState();
-  renderCart();
-  msg.className = 'form-msg ok';
-  msg.textContent = '¡Gracias por unirte! Aplicamos el código ALBA10 (10% de descuento) a tu carrito.';
-  input.value = '';
 });
 
 // ---------- Navegación ----------
@@ -701,11 +444,8 @@ navToggle.addEventListener('click', () => setNav(!navLinks.classList.contains('o
 navLinks.addEventListener('click', (e) => {
   if (e.target.closest('a')) setNav(false);
 });
-
 document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape') return;
-  closeCart();
-  setNav(false);
+  if (e.key === 'Escape') setNav(false);
 });
 
 // ---------- Ilustraciones decorativas (hero y categorías) ----------
@@ -733,7 +473,5 @@ if ('IntersectionObserver' in window) {
 
 // ---------- Inicio ----------
 $('#year').textContent = new Date().getFullYear();
-loadState();
 renderProducts();
 renderRoutine();
-renderCart();
